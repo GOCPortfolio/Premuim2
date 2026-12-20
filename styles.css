@@ -261,9 +261,6 @@ button{font:inherit;color:inherit}
 .mem-tile .dl{position:absolute;right:8px;bottom:8px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:rgba(61,6,38,.82);color:var(--cream-hi);border:1px solid var(--cream);font:600 22px/1 var(--sans);text-decoration:none}
 .mem-tile .dl:hover{background:var(--mauve)}
 .lb-dl{margin-top:14px;min-height:46px}
-.aso{margin-top:34px;padding:30px 22px;text-align:center}
-.aso p{margin-bottom:.6em}
-.aso .btn-row{margin-top:14px}
 .faq-note{font:500 14px var(--sans);color:var(--muted);align-self:center}
 .v-link{text-decoration:underline;text-underline-offset:4px;color:var(--cream-hi)}
 

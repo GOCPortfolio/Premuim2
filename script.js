@@ -8,7 +8,7 @@
    ========================================================================== */
 const CONFIG = {
   site: {
-    url: 'https://github.com/GOCPortfolio/Premuim2.git'      // ASSUMED: your live address (also set in index.html meta tags and admin.html)
+    url: 'https://gocportfolio.github.io/Premuim2/'      // ASSUMED: your live address (also set in index.html meta tags and admin.html)
   },
 
   couple: {
@@ -22,7 +22,7 @@ const CONFIG = {
   groom: { title: 'Mr',   given: 'Oluwadamilola', surname: 'Samuel' },
 
   event: {
-    startISO: '2027-12-02T10:00:00+01:00',              // Saturday, 2 January 2027, 10:00 AM Lagos time (church service)
+    startISO: '2027-12-18T10:00:00+01:00',              // Saturday, 18 December 2027, 10:00 AM Lagos time (church service)
     timeZone: 'Africa/Lagos',
     tzLabel: 'WAT (UTC+1)',
     hours: 6,                                           // ASSUMED: length used for the calendar entry (TO CONFIRM)
@@ -61,7 +61,7 @@ const CONFIG = {
   contact: {
     people: [
       { name: 'Mayowa', call: '07012557272', whatsapp: '2347012557272', display: '0701 255 7272' },
-      
+      { name: 'Supo',   call: '09037567921', whatsapp: '2349037567921', display: '0903 756 7921' }
     ]
   },
 
@@ -133,19 +133,12 @@ const CONFIG = {
 
   rsvp: {
     endpoint: 'https://script.google.com/macros/s/AKfycbyBXpyq0v-jlM9Mvz3xVD1F2eRcxu0RBbdNLlJWn_JHKftVC-4kq-sd3KUeiYwC85b_cA/exec',                   // PASTE your Apps Script Web app URL (ends in /exec) between the quotes. See README step 4.
-    deadlineISO: '2027-12-25T23:59:59+01:00',   // RSVP closes at the end of 25 December 2026 (Lagos time). Set '' for no deadline.
+    deadlineISO: '2027-12-04T23:59:59+01:00',   // RSVP closes at the end of 4 December 2027 (Lagos time). Set '' for no deadline.
     askGuests: true,                // false = invitation is for one person only; the number-of-guests box is hidden
-    maxGuests: 3,                   // highest party size a guest can enter
+    maxGuests: 4,                   // highest party size a guest can enter
     passNote: 'Please save this pass and show it at the entrance on the day.'
   },
 
-  // // Notice shown under the RSVP form
-  // asoEbi: {
-  //   title: 'Aso Ebi, Cap & Gele',
-  //   text: 'Aso Ebi, Cap and Gele are still available upon request. Kindly contact',
-  //   phone: '08139460144', whatsapp: '2348139460144', display: '0813 946 0144',
-  //   deadline: 'The deadline is the 15th of December.'
-  // },
 
   gifts: {
     message: 'Having you celebrate this special moment with us means the world. If you wish to bless us with a gift, you may do so through the account below.',   // ASSUMED wording (TO CONFIRM)
@@ -220,7 +213,7 @@ const CONFIG = {
     return e;
   }
 
-  /* ---------- test helper: ?now=2027-01-02T09:00:00%2B01:00 pretends it is a different time ---------- */
+  /* ---------- test helper: ?now=2027-12-18T09:00:00%2B01:00 pretends it is a different time ---------- */
   const nowOffset = params.get('now') ? (new Date(params.get('now')).getTime() - Date.now()) || 0 : 0;
   const now = () => Date.now() + nowOffset;
 
@@ -535,13 +528,6 @@ const CONFIG = {
   // WhatsApp / call buttons under the form (one pair per contact)
   const waBtns = people.map(p => h('a', { class: 'btn btn-wa wa-rsvp', href: '#', target: '_blank', rel: 'noopener', 'data-num': p.whatsapp, text: 'RSVP on WhatsApp: ' + p.name }));
   $('#rsvpContacts').append(...waBtns, ...people.map(p => h('a', { class: 'btn btn-ghost-dark', href: 'tel:' + p.call, text: 'Call ' + p.name })));
-  (function asoEbi() {
-    const a = CONFIG.asoEbi; if (!a) return;
-    $('#asoBox').hidden = false;
-    $('#asoTitle').textContent = a.title; $('#asoText').textContent = a.text + ' ' + a.display + '. ' + a.deadline;
-    $('#asoBtns').append(h('a', { class: 'btn btn-wine', href: 'tel:' + a.phone, text: 'Call ' + a.display }),
-      h('a', { class: 'btn btn-wa', href: 'https://wa.me/' + a.whatsapp + '?text=' + enc('Hello, I would like Aso Ebi / Cap / Gele for ' + names + '’s wedding.'), target: '_blank', rel: 'noopener', text: 'WhatsApp' }));
-  })();
   function waLink() {
     const n = clean(form.name.value), a = (form.attending.value || ''), g = form.guests.value;
     let t = `Hello! This is ${n || '[my name]'}. `;
