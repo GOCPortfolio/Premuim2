@@ -139,13 +139,13 @@ const CONFIG = {
     passNote: 'Please save this pass and show it at the entrance on the day.'
   },
 
-  // Notice shown under the RSVP form
-  asoEbi: {
-    title: 'Aso Ebi, Cap & Gele',
-    text: 'Aso Ebi, Cap and Gele are still available upon request. Kindly contact',
-    phone: '08139460144', whatsapp: '2348139460144', display: '0813 946 0144',
-    deadline: 'The deadline is the 15th of December.'
-  },
+  // // Notice shown under the RSVP form
+  // asoEbi: {
+  //   title: 'Aso Ebi, Cap & Gele',
+  //   text: 'Aso Ebi, Cap and Gele are still available upon request. Kindly contact',
+  //   phone: '08139460144', whatsapp: '2348139460144', display: '0813 946 0144',
+  //   deadline: 'The deadline is the 15th of December.'
+  // },
 
   gifts: {
     message: 'Having you celebrate this special moment with us means the world. If you wish to bless us with a gift, you may do so through the account below.',   // ASSUMED wording (TO CONFIRM)
